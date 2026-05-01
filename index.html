@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Swazie Skincare | Organic Glow • Port Harcourt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fefaf5; scroll-behavior: smooth; }
+    h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+    .gold-text { color: #C7A23B; }
+    .hero-overlay {
+      background: linear-gradient(105deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 100%);
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.15);
+    }
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: white;
+      border-radius: 1.75rem;
+      overflow: hidden;
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.08);
+    }
+    .product-img-container {
+      height: 280px;
+      overflow: hidden;
+      background: #f8f1e3;
+    }
+    .product-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .card-hover:hover .product-img-container img {
+      transform: scale(1.08);
+    }
+    .product-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 1.75rem;
+    }
+    .product-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+      min-height: 3.4rem;
+    }
+    .product-desc {
+      color: #6b7280;
+      font-size: 0.97rem;
+      line-height: 1.55;
+      flex: 1;
+      margin-top: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .price-row {
+      margin-top: auto;
+    }
+    .btn-gold {
+      background: #C7A23B;
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      background: #b08d2b;
+      transform: translateY(-3px);
+    }
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 25%;
+      width: 50%;
+      height: 2px;
+      background: #C7A23B;
+      border-radius: 4px;
+    }
+    .floating-wa {
+      animation: subtle-pulse 2s infinite;
+    }
+    @keyframes subtle-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+    /* Live rotating background */
+    .hero-bg-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .hero-bg-slider .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: 70% 30%;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+    .hero-bg-slider .slide.active {
+      opacity: 1;
+    }
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Navbar -->
+  <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-[#C7A23B] to-rose-300 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-md">S</div>
+        <h1 class="text-2xl tracking-wide gold-text font-semibold">SWAZIE</h1>
+      </div>
+      <div class="hidden md:flex gap-8 text-sm font-medium">
+        <a href="#shop" class="hover:gold-text transition duration-300">Shop</a>
+        <a href="#treatments" class="hover:gold-text transition duration-300">Treatments</a>
+        <a href="#about" class="hover:gold-text transition duration-300">About</a>
+        <a href="#contact" class="hover:gold-text transition duration-300">Contact</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/2347066912697" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-full text-sm font-medium flex items-center gap-2 shadow-md transition transform hover:scale-105">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        <button onclick="alert('🛍️ Cart demo — full checkout coming soon!')" class="text-xl text-gray-700 hover:gold-text transition"><i class="fas fa-shopping-bag"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Live Rotating Background -->
+  <section class="hero-section">
+    <!-- Background Slider -->
+    <div class="hero-bg-slider">
+      <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?q=80&w=2070');"></div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1556228570-8c9f1b5f0d9b?q=80&w=2070');"></div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1608248543803-bdaa3a6b5e8a?q=80&w=2070');"></div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=2070');"></div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1616394526007-5e840a2b2b19?q=80&w=2070');"></div>
+    </div>
+    <div class="absolute inset-0 hero-overlay"></div>
+    <div class="relative max-w-7xl mx-auto px-6 text-center md:text-left z-10">
+      <div class="animate-fade-up">
+        <span class="inline-block px-4 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white text-xs uppercase tracking-wider mb-5">✨ certified organic skincare</span>
+        <h2 class="text-5xl md:text-7xl font-serif font-bold text-white leading-tight mb-5 drop-shadow-lg">Unlock Your <span class="gold-text">Natural Glow</span></h2>
+        <p class="text-xl md:text-2xl text-white/90 max-w-2xl mb-8 drop-shadow">Organic formulas • Professional brightening • Visible results — Port Harcourt’s #1 glow destination</p>
+        <div class="flex flex-col sm:flex-row gap-5 justify-center md:justify-start">
+          <a href="#shop" class="btn-gold text-black font-semibold px-8 py-4 rounded-full text-lg shadow-lg transition inline-flex items-center justify-center gap-2">Shop Now <i class="fas fa-arrow-right"></i></a>
+          <a href="https://wa.me/2347066912697" target="_blank" class="border-2 border-white text-white hover:bg-white hover:text-black font-semibold px-8 py-4 rounded-full text-lg transition-all inline-flex items-center justify-center gap-2"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+        </div>
+        <p class="mt-10 text-white/80 text-sm flex items-center gap-2 justify-center md:justify-start"><i class="fas fa-map-marker-alt gold-text"></i> No. 101 Ada George Road, opposite DSTV Office, Port Harcourt</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <div class="bg-white py-8 border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-sm">
+      <div class="flex flex-col items-center"><i class="fas fa-leaf text-3xl gold-text mb-2"></i><p class="font-medium">100% Organic</p></div>
+      <div class="flex flex-col items-center"><i class="fas fa-certificate text-3xl gold-text mb-2"></i><p class="font-medium">Certified Therapist</p></div>
+      <div class="flex flex-col items-center"><i class="fas fa-truck text-3xl gold-text mb-2"></i><p class="font-medium">Nationwide Delivery</p></div>
+      <div class="flex flex-col items-center"><i class="fas fa-star text-3xl gold-text mb-2"></i><p class="font-medium">Real Glow Results</p></div>
+    </div>
+  </div>
+
+  <!-- ==================== BEST SELLERS ==================== -->
+  <section id="shop" class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center mb-16 reveal-item">
+      <h2 class="text-4xl md:text-5xl font-serif gold-text section-title pb-4">Best Sellers – Get the Glow</h2>
+      <p class="text-gray-600 mt-4 max-w-xl mx-auto">Handcrafted organic skincare loved by thousands in Port Harcourt and beyond</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <!-- Product 1 -->
+      <div class="product-card card-hover reveal-item">
+        <div class="product-img-container">
+          <img src="https://images.unsplash.com/photo-1620916566390-22f5e4c2f0f6?w=600&auto=format" alt="Whitening Body Milk" loading="lazy">
+        </div>
+        <div class="product-content">
+          <h3 class="product-title">Whitening Body Milk</h3>
+          <p class="product-desc">Carrot & Turmeric infused • Fades dark spots • Deep hydration & even tone</p>
+          <div class="price-row">
+            <div class="flex items-baseline gap-2 mb-6">
+              <span class="text-3xl font-bold">₦12,500</span>
+              <span class="text-sm line-through text-gray-400">₦15,000</span>
+            </div>
+            <button onclick="alert('✔️ Whitening Body Milk (250ml) added to cart (demo)')" class="w-full btn-gold text-black font-semibold py-4 rounded-2xl text-base shadow-sm hover:shadow">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card card-hover reveal-item">
+        <div class="product-img-container">
+          <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600&auto=format" alt="Vitamin C Glow Serum" loading="lazy">
+        </div>
+        <div class="product-content">
+          <h3 class="product-title">Vitamin C Glow Serum</h3>
+          <p class="product-desc">Brightens dull skin • Fights hyperpigmentation • With Hyaluronic Acid</p>
+          <div class="price-row">
+            <div class="flex items-baseline gap-2 mb-6"><span class="text-3xl font-bold">₦14,000</span></div>
+            <button onclick="alert('✔️ Vitamin C Glow Serum (30ml) added to cart (demo)')" class="w-full btn-gold text-black font-semibold py-4 rounded-2xl text-base shadow-sm hover:shadow">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card card-hover reveal-item">
+        <div class="product-img-container">
+          <img src="https://images.unsplash.com/photo-1556229174-5e42a09e39e4?w=600&auto=format" alt="Daily Defense Sunscreen" loading="lazy">
+        </div>
+        <div class="product-content">
+          <h3 class="product-title">Daily Defense Sunscreen SPF 50</h3>
+          <p class="product-desc">Lightweight • No white cast • Perfect daily protection</p>
+          <div class="price-row">
+            <div class="flex items-baseline gap-2 mb-6"><span class="text-3xl font-bold">₦8,500</span></div>
+            <button onclick="alert('✔️ Daily Defense Sunscreen added to cart (demo)')" class="w-full btn-gold text-black font-semibold py-4 rounded-2xl text-base shadow-sm hover:shadow">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card card-hover reveal-item">
+        <div class="product-img-container">
+          <img src="https://images.unsplash.com/photo-1614777269314-8e1c96a5b6b9?w=600&auto=format" alt="Egyptian Whitening Butter" loading="lazy">
+        </div>
+        <div class="product-content">
+          <h3 class="product-title">Egyptian Whitening Butter</h3>
+          <p class="product-desc">Organic shea + brightening oils • Intense moisture & glow</p>
+          <div class="price-row">
+            <div class="flex items-baseline gap-2 mb-6"><span class="text-3xl font-bold">₦9,500</span></div>
+            <button onclick="alert('✔️ Egyptian Whitening Butter added to cart (demo)')" class="w-full btn-gold text-black font-semibold py-4 rounded-2xl text-base shadow-sm hover:shadow">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card card-hover reveal-item">
+        <div class="product-img-container">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a26?w=600&auto=format" alt="Radiance Facial Oil" loading="lazy">
+        </div>
+        <div class="product-content">
+          <h3 class="product-title">Radiance Facial Oil</h3>
+          <p class="product-desc">Rosehip + Argan oil • Deep nourishment & anti-aging</p>
+          <div class="price-row">
+            <div class="flex items-baseline gap-2 mb-6"><span class="text-3xl font-bold">₦11,000</span></div>
+            <button onclick="alert('✔️ Radiance Facial Oil added to cart (demo)')" class="w-full btn-gold text-black font-semibold py-4 rounded-2xl text-base shadow-sm hover:shadow">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card card-hover reveal-item">
+        <div class="product-img-container">
+          <img src="https://images.unsplash.com/photo-1608248543803-bdaa3a6b5e8a?w=600&auto=format" alt="Exfoliating Glow Scrub" loading="lazy">
+        </div>
+        <div class="product-content">
+          <h3 class="product-title">Exfoliating Glow Scrub</h3>
+          <p class="product-desc">Gentle turmeric scrub • Removes dead skin • Reveals fresh glow</p>
+          <div class="price-row">
+            <div class="flex items-baseline gap-2 mb-6"><span class="text-3xl font-bold">₦7,000</span></div>
+            <button onclick="alert('✔️ Exfoliating Glow Scrub added to cart (demo)')" class="w-full btn-gold text-black font-semibold py-4 rounded-2xl text-base shadow-sm hover:shadow">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card card-hover reveal-item">
+        <div class="product-img-container">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&auto=format" alt="Acne Clear Gel" loading="lazy">
+        </div>
+        <div class="product-content">
+          <h3 class="product-title">Acne Clear Gel</h3>
+          <p class="product-desc">Tea tree + Niacinamide • Clears breakouts • Soothes skin</p>
+          <div class="price-row">
+            <div class="flex items-baseline gap-2 mb-6"><span class="text-3xl font-bold">₦9,000</span></div>
+            <button onclick="alert('✔️ Acne Clear Gel added to cart (demo)')" class="w-full btn-gold text-black font-semibold py-4 rounded-2xl text-base shadow-sm hover:shadow">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card card-hover reveal-item">
+        <div class="product-img-container">
+          <img src="https://images.unsplash.com/photo-1556228720-195a672ee8b6?w=600&auto=format" alt="Nourishing Lip & Body Balm" loading="lazy">
+        </div>
+        <div class="product-content">
+          <h3 class="product-title">Nourishing Lip & Body Balm</h3>
+          <p class="product-desc">Cocoa butter base • Softens dry lips & rough areas</p>
+          <div class="price-row">
+            <div class="flex items-baseline gap-2 mb-6"><span class="text-3xl font-bold">₦5,500</span></div>
+            <button onclick="alert('✔️ Nourishing Lip & Body Balm added to cart (demo)')" class="w-full btn-gold text-black font-semibold py-4 rounded-2xl text-base shadow-sm hover:shadow">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-16 reveal-item">
+      <a href="https://wa.me/2347066912697" target="_blank" class="inline-flex items-center gap-3 bg-green-600 text-white px-10 py-4 rounded-full font-semibold shadow-lg hover:bg-green-700 transition-all hover:scale-[1.02]">
+        <i class="fab fa-whatsapp text-2xl"></i> See More Products on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Why Choose Swazie -->
+  <section class="bg-gradient-to-r from-amber-50 to-white py-16">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-serif gold-text section-title inline-block mb-10">Why Choose Swazie?</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="reveal-item"><div class="text-5xl mb-4">🌿</div><h4 class="font-semibold text-xl mb-2">100% Natural Ingredients</h4><p class="text-gray-600">Sourced from trusted organic farms</p></div>
+        <div class="reveal-item"><div class="text-5xl mb-4">🧪</div><h4 class="font-semibold text-xl mb-2">Dermatologist Tested</h4><p class="text-gray-600">Safe for all skin types</p></div>
+        <div class="reveal-item"><div class="text-5xl mb-4">📍</div><h4 class="font-semibold text-xl mb-2">Made in Port Harcourt</h4><p class="text-gray-600">Freshly prepared with love</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="bg-gradient-to-r from-white to-amber-50/30 py-20 border-y border-amber-100">
+    <div class="max-w-5xl mx-auto px-6 text-center reveal-item">
+      <h2 class="text-4xl font-serif gold-text mb-6 section-title inline-block">Our Story</h2>
+      <p class="text-lg leading-relaxed text-gray-700 mt-6">Swazie Skincare was born in Port Harcourt with one mission — to help you achieve healthy, radiant, glowing skin using only nature’s finest ingredients.</p>
+      <p class="text-lg leading-relaxed text-gray-700 mt-6">Led by a Certified Skincare Therapist, we combine traditional African botanicals with modern science to create safe, effective organic products that deliver real results.</p>
+      <p class="text-lg leading-relaxed text-gray-700 mt-6">Visit us at <strong>No. 101 Ada George Road, opposite DSTV Office</strong>.</p>
+    </div>
+  </section>
+
+  <!-- Professional Treatments -->
+  <section id="treatments" class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center mb-14 reveal-item">
+      <h2 class="text-4xl font-serif gold-text section-title inline-block">Professional Skin Treatments</h2>
+      <p class="text-gray-600 mt-5">In-clinic services for faster, visible transformation</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="group text-center p-8 bg-white rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 reveal-item">
+        <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center text-3xl gold-text mb-5 group-hover:scale-110 transition">✨</div>
+        <h3 class="font-bold text-2xl mb-2">Skin Whitening Program</h3>
+        <p class="text-gray-500">Safe brightening for even, luminous skin</p>
+        <p class="mt-4 font-semibold text-lg gold-text">From ₦85,000</p>
+      </div>
+      <div class="group text-center p-8 bg-white rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 reveal-item">
+        <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center text-3xl gold-text mb-5 group-hover:scale-110 transition">🧴</div>
+        <h3 class="font-bold text-2xl mb-2">Acne & Blemish Therapy</h3>
+        <p class="text-gray-500">Clear spots and prevent breakouts</p>
+        <p class="mt-4 font-semibold text-lg gold-text">From ₦65,000</p>
+      </div>
+      <div class="group text-center p-8 bg-white rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 reveal-item">
+        <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center text-3xl gold-text mb-5 group-hover:scale-110 transition">💆🏾‍♀️</div>
+        <h3 class="font-bold text-2xl mb-2">Signature Glow Facial</h3>
+        <p class="text-gray-500">Personalized consultation + custom routine</p>
+        <p class="mt-4 font-semibold text-lg gold-text">₦25,000</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="max-w-6xl mx-auto px-6 py-16 bg-white">
+    <div class="text-center mb-10 reveal-item">
+      <h2 class="text-4xl font-serif gold-text section-title inline-block">Real Glow Stories</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-amber-50 p-8 rounded-3xl reveal-item">
+        <div class="flex gap-1 text-amber-400 mb-4">★★★★★</div>
+        <p class="italic">"My dark spots are almost gone. My skin feels so smooth and glowing!"</p>
+        <p class="mt-6 font-semibold">- Chioma A., Port Harcourt</p>
+      </div>
+      <div class="bg-amber-50 p-8 rounded-3xl reveal-item">
+        <div class="flex gap-1 text-amber-400 mb-4">★★★★☆</div>
+        <p class="italic">"The Vitamin C serum gave me the brightest skin ever. Love it!"</p>
+        <p class="mt-6 font-semibold">- Blessing O., Rivers State</p>
+      </div>
+      <div class="bg-amber-50 p-8 rounded-3xl reveal-item">
+        <div class="flex gap-1 text-amber-400 mb-4">★★★★★</div>
+        <p class="italic">"Best body milk I’ve used. Results are visible in weeks."</p>
+        <p class="mt-6 font-semibold">- Tolu E., PH</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+      <div>
+        <div class="flex items-center gap-2 mb-4"><div class="w-9 h-9 bg-gradient-to-br from-[#C7A23B] to-rose-400 rounded-full"></div><h3 class="text-2xl font-serif gold-text">SWAZIE SKINCARE</h3></div>
+        <p class="text-sm text-gray-300">Organic glow from Port Harcourt to the world.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-lg mb-4 gold-text">Visit Us</h4>
+        <p class="text-sm text-gray-300">No. 101 Ada George Road<br>Opposite DSTV Office<br>Port Harcourt, Rivers State</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-lg mb-4 gold-text">Contact</h4>
+        <a href="https://wa.me/2347066912697" target="_blank" class="flex items-center gap-3 text-green-400 hover:text-green-300 mb-3"><i class="fab fa-whatsapp text-xl"></i> 07066912697</a>
+        <p class="text-sm text-gray-300">hello@swazieskincare.com</p>
+        <p class="text-sm text-gray-400 mt-6">© 2026 Swazie Skincare</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/2347066912697" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl text-3xl hover:scale-110 transition z-50 floating-wa">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    // Live background rotation
+    const slides = document.querySelectorAll('.hero-bg-slider .slide');
+    let currentSlide = 0;
+    if (slides.length > 0) {
+      setInterval(() => {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+      }, 5000);
+    }
+
+    // Scroll reveal
+    const revealElements = document.querySelectorAll('.reveal-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
